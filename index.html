@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KenoCode</title>
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  
+  <link rel="stylesheet" href="./assets/styles/styles.css?v=13">
+</head>
+<body>
+
+  
+  <div class="app">
+
+    
+    <header class="topbar">
+
+      
+      <div class="brand">
+        <i class="fa-solid fa-code"></i>
+        <span>KenoCode</span>
+      </div>
+
+      
+      <nav class="menu">
+        <button data-menu="file">File</button>
+        <button data-menu="edit">Edit</button>
+        <button data-menu="view">View</button>
+        <button data-menu="run">Run</button>
+        <button data-menu="terminal">Terminal</button>
+        <button data-menu="help">Help</button>
+      </nav>
+
+      
+      <div class="title" id="windowTitle">welcome.md - KenoCode</div>
+
+      
+      <div class="window-buttons">
+        <button title="Minimize"><i class="fa-solid fa-minus"></i></button>
+        <button title="Maximize"><i class="fa-regular fa-square"></i></button>
+        <button class="danger" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </header>
+
+    
+    <main class="workbench">
+
+      
+      <aside class="activity-bar">
+        <button class="activity active" data-view="explorer" title="Explorer">
+          <i class="fa-solid fa-folder-open"></i>
+        </button>
+        <button class="activity" data-view="search" title="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="activity" data-view="source" title="Source Control">
+          <i class="fa-solid fa-code-branch"></i>
+        </button>
+        <button class="activity" data-view="extensions" title="Extensions">
+          <i class="fa-solid fa-puzzle-piece"></i>
+        </button>
+        <button class="activity" id="aiToggleBtn" title="AI Chat">
+          <i class="fa-solid fa-comments"></i>
+        </button>
+
+        
+        <span class="activity-space"></span>
+
+        
+        <button class="activity" id="themeButton" title="Toggle Theme">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+      </aside>
+
+      
+      <aside class="sidebar">
+        <div class="sidebar-title" id="sidebarTitle">Explorer</div>
+
+        
+        <section class="side-view active" id="explorerView">
+          <div class="explorer-head">
+            <strong>KENOCODE</strong>
+            <button id="newFileBtn" title="New File"><i class="fa-solid fa-file-circle-plus"></i></button>
+            <button id="newFolderBtn" title="New Folder"><i class="fa-solid fa-folder-plus"></i></button>
+          </div>
+          
+          <div id="fileTree"></div>
+        </section>
+
+        
+        <section class="side-view" id="searchView">
+          <input id="searchInput" class="side-input" placeholder="Search files...">
+          <div id="searchResults"></div>
+        </section>
+
+        
+        <section class="side-view" id="sourceView">
+          <div class="side-note">
+            <strong>SOURCE CONTROL</strong>
+            <p><i class="fa-solid fa-code-branch"></i> main</p>
+            <p>Local browser workspace</p>
+          </div>
+        </section>
+
+        
+        <section class="side-view" id="extensionsView">
+          <input class="side-input" placeholder="Search Extensions...">
+          <div class="side-note">
+            <strong>INSTALLED</strong>
+            <p><i class="fa-solid fa-check"></i> Monaco Editor</p>
+            <p><i class="fa-solid fa-check"></i> HTML / CSS / JS</p>
+            <p><i class="fa-solid fa-check"></i> Markdown</p>
+          </div>
+        </section>
+
+      </aside>
+
+      
+      <section class="main-area">
+
+        
+        <div class="editor-area">
+          
+          <div class="tabs" id="tabs"></div>
+
+          
+          <div class="breadcrumbs" id="breadcrumbs"></div>
+
+          
+          <div class="editor-shell">
+            <div id="editor"></div>
+          </div>
+        </div>
+
+        
+        <div class="resizer" id="bottomPanelResizer"></div>
+
+        
+        <div class="bottom-panel">
+          <div class="panel-tabs">
+            <button class="active" data-panel="terminalPanel">
+              <i class="fa-solid fa-terminal"></i> TERMINAL
+            </button>
+            <button data-panel="problemsPanel">
+              <i class="fa-solid fa-triangle-exclamation"></i> PROBLEMS
+            </button>
+            <button data-panel="outputPanel">
+              <i class="fa-solid fa-align-left"></i> OUTPUT
+            </button>
+            <button data-panel="previewPanel">
+              <i class="fa-solid fa-eye"></i> PREVIEW
+            </button>
+            <span class="panel-grow"></span>
+            <button id="newTerminalBtn" title="New Terminal">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <button id="toggleTerminalBtn" title="Toggle Panel">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <button id="closePanelBtn" title="Close Panel">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          
+          <div class="panel-content" id="terminalPanel"></div>
+          <div class="panel-content hidden" id="problemsPanel"></div>
+          <div class="panel-content hidden" id="outputPanel"></div>
+          <div class="panel-content hidden preview-panel" id="previewPanel">
+            <iframe id="previewFrame" title="HTML Preview"></iframe>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="ai-sidebar" id="aiSidebar">
+        <div class="ai-header">
+          <strong>CHAT</strong>
+          <button id="newChatBtn" title="New Chat"><i class="fa-solid fa-plus"></i></button>
+          <button id="closeAiBtn" title="Close Chat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="ai-key-row">
+          <input id="geminiKeyInput" type="password" placeholder="Gemini API key">
+          <button id="saveGeminiKeyBtn">Save</button>
+        </div>
+
+        <div class="ai-section-title">SESSIONS</div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-message assistant">Ask about the project or request code changes. I can inspect all virtual files.</div>
+        </div>
+
+        <div class="ai-changes hidden" id="aiChanges">
+          <div class="ai-section-title">PROPOSED CHANGES</div>
+          <div id="aiChangeList"></div>
+          <div class="ai-actions">
+            <button id="keepAiChangesBtn">Keep</button>
+            <button id="rejectAiChangesBtn">Reject</button>
+          </div>
+        </div>
+
+        <div class="ai-composer">
+          <div class="attached-files" id="attachedFiles"></div>
+          <textarea id="aiPromptInput" placeholder="Ask AI to explain or edit code..."></textarea>
+          <div class="ai-composer-actions">
+            <button id="attachActiveFileBtn" title="Attach active file"><i class="fa-solid fa-plus"></i></button>
+            <span class="ai-model">gemini-2.5-flash</span>
+            <button id="sendAiBtn" title="Send"><i class="fa-solid fa-arrow-up"></i></button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    
+    <footer class="statusbar">
+      <span><i class="fa-solid fa-code-branch"></i> main</span>
+      <span><i class="fa-solid fa-circle-check"></i> 0 errors</span>
+      <span class="grow"></span>
+      <span id="lineColumn">Ln 1, Col 1</span>
+      <button id="tabSizeBtn">Spaces: 2</button>
+      <button id="encodingBtn">UTF-8</button>
+      <button id="wrapBtn">No Wrap</button>
+      <span id="languageMode">Markdown</span>
+    </footer>
+
+  </div>
+
+
+  
+  <div class="dropdown" id="dropdown"></div>
+
+  
+  <div class="context-menu" id="contextMenu"></div>
+
+  
+  <div class="find-box" id="findBox">
+    <input id="findText" placeholder="Find...">
+    <input id="replaceText" placeholder="Replace...">
+    <button id="findPrev" title="Previous"><i class="fa-solid fa-chevron-up"></i></button>
+    <button id="findNext" title="Next"><i class="fa-solid fa-chevron-down"></i></button>
+    <button id="replaceOne">Replace</button>
+    <button id="replaceAll">All</button>
+    <button id="closeFind"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  
+  <div class="palette" id="palette">
+    <input id="paletteInput" placeholder="> Type a command...">
+    <div id="paletteList"></div>
+  </div>
+
+  
+  <div class="dialog-backdrop" id="dialogBackdrop">
+    <div class="dialog">
+      <h3 id="dialogTitle">New File</h3>
+      <input id="dialogInput" type="text">
+      <div class="dialog-actions">
+        <button id="dialogCancel">Cancel</button>
+        <button id="dialogOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.49.0/min/vs/loader.min.js"></script>
+
+  
+  <script src="./scripts/app.js?v=13"></script>
+
+</body>
+</html>
